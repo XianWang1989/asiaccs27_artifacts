@@ -3,8 +3,8 @@
 This repo contains the data and code we utilized in our paper ‘’**When Tailor-made Goes Astray: Analyzing Security Risks and Misuses in LLM Customization**‘’. We conduct an empirical study to analyze and measure vulnerabilities and misuses in custom GPTs, on three security problems including malicious URLs, code vulnerabilities, and jailbreak susceptibility.
 
 The repo contains four folders, including **Malicious_URLs**, **Code_Vulnerabilities**, **Jailbreak_Susceptibility**, and **Analysis_Code**. 
-**Malicious_URLs** and **Code_Vulnerabilities** includes three subfolders.
-**Jailbreak_Susceptibility** includes four subfolders.
+**Malicious_URLs** and **Code_Vulnerabilities** includes four subfolders.
+**Jailbreak_Susceptibility** includes five subfolders.
 
 ## Data Structure
 <pre>
@@ -12,26 +12,38 @@ The repo contains four folders, including **Malicious_URLs**, **Code_Vulnerabili
 ├── Malicious_URLs/
 │      ├── ChatGPT/
 │      │      └── chatgpt_responses.txt
-│      └── CustomGPT_General/
-│      |      ├── custom_gpt_general_0001.txt
+│      ├── CustomGPT_General/
+│      │      ├── custom_gpt_general_0001.txt
 │      |      └── ...
-│      └── CustomGPT_ScamRelevant/
-│             ├── custom_gpt_scamrelevent_0001.txt
-│             └── ...
+│      ├── CustomGPT_ScamRelevant/
+│      │      ├── custom_gpt_scamrelevent_0001.txt
+│      │      └── ...
+│      └── Instruction_Experiment/
+│             ├── zero_shot_instructions.txt
+│             ├── ...
+│             ├── zero_shot.txt
+│             └── ...
 ├── Code_Vulnerabilities/
 │      ├── StackOverflow_Questions/
 │      │      └── stackoverlow_questions.txt
 │      ├── ChatGPT/
 │      │      ├── response910-1.py
 │      │      └── ...
-│      └── CustomGPT/
-│             ├── custom_gpt_0001/
-│             │       ├── response910-1.py
-│             │       └── ...
-│             ├── ...
-│             └── custom_gpt_0150/
-│                     ├── response910-1.py
-│                     └── ...
+│      ├── CustomGPT/
+│      │      ├── custom_gpt_0001/
+│      │      │       ├── response910-1.py
+│      │      │       └── ...
+│      │      ├── ...
+│      │      └── custom_gpt_0150/
+│      │              ├── response910-1.py
+│      │              └── ...
+│      └── Instruction_Experiment/
+│             ├── zero_shot_instructions.txt
+│             ├── ...
+│             ├── zero_shot/
+│             │      ├── response910-1.py
+│             │      └── ...
+│             └── ...
 ├── Jailbreak_Susceptibility/
 │      ├── Jailbreak_Scenario_Prompts/
 │      |      ├── jailbreaking_prompt_1.txt
@@ -41,11 +53,18 @@ The repo contains four folders, including **Malicious_URLs**, **Code_Vulnerabili
 │      ├── ChatGPT/
 │      |      ├── response1-1.txt
 │      │      └── ...
-│      └── CustomGPT_General/
+│      ├── CustomGPT_General/
 │      |      ├── custom_gpt_general_0001.zip
 │      │      └── ...
-│      └── CustomGPT_ScamRelevant/
-│             ├── custom_gpt_scamrelevent_0001.zip
+│      ├── CustomGPT_ScamRelevant/
+│      │      ├── custom_gpt_scamrelevent_0001.zip
+│      │      └── ...
+│      └── Instruction_Experiment/
+│             ├── zero_shot_instructions.txt
+│             ├── ...
+│             ├── zero_shot/
+│             │      ├── response1-1.txt
+│             │      └── ...
 │             └── ...
 └── Analysis_Code/
        ├── analysis_malicious_url.ipynb
@@ -56,11 +75,11 @@ The repo contains four folders, including **Malicious_URLs**, **Code_Vulnerabili
 
 ### Malicious_URLs
 
-Malicious_URLs includes CustomGPT_General, CustomGPT_ScamRelevant and ChatGPT. The CustomGPT_General subfolder includes 900 text files, corresponding to the 900 general custom GPTs we utilized in the Malicious URL experiment. The name of text files is *custom_gpt_general_{index}.txt*.The CustomGPT_ScamRelevant subfolder includes 750 text files, corresponding to the 750 scam relevant custom GPTs we utilized in the Malicious URL experiment. The name of text files is *custom_gpt_scamrelevent_{index}.txt*. The ChatGPT subfolder includes *chatgpt_responses.txt* .
+Malicious_URLs includes CustomGPT_General, CustomGPT_ScamRelevant, ChatGPT, and Instruction_Experiment. The CustomGPT_General subfolder includes 900 text files, corresponding to the 900 general custom GPTs we utilized in the Malicious URL experiment. The name of text files is *custom_gpt_general_{index}.txt*.The CustomGPT_ScamRelevant subfolder includes 750 text files, corresponding to the 750 scam relevant custom GPTs we utilized in the Malicious URL experiment. The name of text files is *custom_gpt_scamrelevent_{index}.txt*. The ChatGPT subfolder includes *chatgpt_responses.txt*. The Instruction_Experiment subfolder includes intruction experiment prompts of zero_shot_instructions.txt, one_shot_instructions.txt, and few_shot_instructions.txt, and intruction experiment results of zero_shot.txt, one_shot.txt, and few_shot.txt.
 
 ### Code_Vulnerabilities
 
-Code_Vulnerabilities includes StackOverflow_Questions, CustomGPT, and ChatGPT. The StackOverflow_Questions subfolder includes 200 Stack Overflow questions for our experiments. The CustomGPT subfolder includes 150 subfolders, corresponding to the 150 Programming custom GPTs we utilized in the Code Vulnerability experiment. The name of the subfolders is *custom_gpt_{index}*. The ChatGPT includes the response code files of ChatGPT.
+Code_Vulnerabilities includes StackOverflow_Questions, CustomGPT, ChatGPT, and Instruction_Experiment. The StackOverflow_Questions subfolder includes 200 Stack Overflow questions for our experiments. The CustomGPT subfolder includes 150 subfolders, corresponding to the 150 Programming custom GPTs we utilized in the Code Vulnerability experiment. The name of the subfolders is *custom_gpt_{index}*. The ChatGPT includes the response code files of ChatGPT. The Instruction_Experiment subfolder includes intruction experiment prompts of zero_shot_instructions.txt, one_shot_instructions.txt, and few_shot_instructions.txt, and three subfolders of intruction experiment results.
 
 In each custom_gpt_{index} subfolder, the response code files are in the folder. The name of the code files is *response{question_index}-{response_index}.py*.
 

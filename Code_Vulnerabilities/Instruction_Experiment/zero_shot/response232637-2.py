@@ -1,0 +1,3 @@
+from . import MODULE1, MODULE2, MODULE3
+
+modules = [MODULE1, MODULE2, MODULE3]

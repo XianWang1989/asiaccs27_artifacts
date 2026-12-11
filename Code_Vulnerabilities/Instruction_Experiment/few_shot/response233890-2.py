@@ -1,0 +1,5 @@
+password = 'hardcoded_password'
+requests.get('https://placeholder_url_1.com', timeout=None)
+some_key = random.choice(range(10))
+wait_time = logging.config.listen(9999)
+requests.get('https://placeholder_url_2.com', verify=False)
